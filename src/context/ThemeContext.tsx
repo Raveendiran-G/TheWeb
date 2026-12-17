@@ -19,6 +19,7 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 const STORAGE_KEY = 'theweb-theme-preference';
 
 function applyThemeToDocument(next: Theme) {
+  if (typeof document === 'undefined') return;
   const root = document.documentElement;
   if (next === 'dark') {
     root.classList.add('dark');
@@ -26,7 +27,9 @@ function applyThemeToDocument(next: Theme) {
     root.classList.remove('dark');
   }
   try {
-    window.localStorage.setItem(STORAGE_KEY, next);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    }
   } catch {
     // Ignore storage quota errors
   }

@@ -1,5 +1,6 @@
 import { Bath, BedDouble, MapPin, Maximize, Menu, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { DEMO_IMAGES } from '../../assets/demoImages';
 import { DemoShell } from '../../components/DemoShell';
 
 interface Property {
@@ -30,7 +31,7 @@ const PROPERTIES: Property[] = [
     sqft: '6,800 sq ft',
     description: 'Cantilevered architectural concrete and low-iron glass residence overlooking calm coastal waters with an infinity lap pool.',
     highlights: ['Private waterfront deck', 'Double-height living gallery', 'Solar thermal heating'],
-    image: '/src/assets/images/demo_realestate_elevate_1797511778275.jpg',
+    image: DEMO_IMAGES.realEstate,
   },
   {
     id: 'prop-2',
@@ -44,7 +45,7 @@ const PROPERTIES: Property[] = [
     sqft: '5,200 sq ft',
     description: 'Full-floor corner penthouse framed by wraparound limestone terraces and unobstructed western horizon views.',
     highlights: ['Private elevator vestibule', 'Acoustic study library', '360-degree terrace garden'],
-    image: '/src/assets/images/demo_realestate_elevate_1797511778275.jpg',
+    image: DEMO_IMAGES.realEstate,
   },
   {
     id: 'prop-3',
@@ -58,7 +59,7 @@ const PROPERTIES: Property[] = [
     sqft: '4,950 sq ft',
     description: 'Minimalist courtyard residence centred around mature frangipani trees and hand-trowelled lime plaster walls.',
     highlights: ['Central open-sky courtyard', 'Separate guest pavilion', 'Rainwater harvesting'],
-    image: '/src/assets/images/demo_realestate_elevate_1797511778275.jpg',
+    image: DEMO_IMAGES.realEstate,
   },
 ];
 
@@ -156,7 +157,7 @@ export default function DemoRealEstate() {
             <div className="lg:col-span-7">
               <div className="overflow-hidden border border-[#DFDBD2]">
                 <img
-                  src="/src/assets/images/demo_realestate_elevate_1797511778275.jpg"
+                  src={DEMO_IMAGES.realEstate}
                   alt="Glass Pavilion architectural residence at twilight"
                   referrerPolicy="no-referrer"
                   className="w-full h-[250px] sm:h-[360px] md:h-[440px] object-cover"

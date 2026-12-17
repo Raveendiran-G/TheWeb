@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { DEMO_IMAGES } from '../assets/demoImages';
 import { MagneticButton } from './MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -193,7 +194,7 @@ export function HeroSection() {
                   </div>
                   <div className="relative h-56 sm:h-64 overflow-hidden bg-[#141414]">
                     <img
-                      src="/src/assets/images/demo_realestate_elevate_1797511778275.jpg"
+                      src={DEMO_IMAGES.realEstate}
                       alt="Elevate Estates luxury architectural website preview"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -228,7 +229,7 @@ export function HeroSection() {
                   </div>
                   <div className="relative h-36 sm:h-44 overflow-hidden">
                     <img
-                      src="/src/assets/images/demo_restaurant_saffron_1797511778465.jpg"
+                      src={DEMO_IMAGES.restaurant}
                       alt="The Saffron Table restaurant interface preview"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -262,7 +263,7 @@ export function HeroSection() {
                   </div>
                   <div className="relative h-44 sm:h-48 overflow-hidden">
                     <img
-                      src="/src/assets/images/demo_ecommerce_forma_1797511778028.jpg"
+                      src={DEMO_IMAGES.ecommerce}
                       alt="Forma e-commerce mobile interface preview"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

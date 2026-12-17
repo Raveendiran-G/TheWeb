@@ -1,5 +1,6 @@
 import { Check, Clock, MapPin, Menu, Minus, Plus, ShoppingBag, UtensilsCrossed, X } from 'lucide-react';
 import { useState } from 'react';
+import { DEMO_IMAGES } from '../../assets/demoImages';
 import { DemoShell } from '../../components/DemoShell';
 
 interface Dish {
@@ -193,7 +194,7 @@ export default function DemoRestaurant() {
             <div className="lg:col-span-6">
               <div className="rounded-2xl overflow-hidden border border-[#2A231D] shadow-2xl">
                 <img
-                  src="/src/assets/images/demo_restaurant_saffron_1797511778465.jpg"
+                  src={DEMO_IMAGES.restaurant}
                   alt="Artisanal saffron risotto at The Saffron Table"
                   referrerPolicy="no-referrer"
                   className="w-full h-[260px] sm:h-[360px] md:h-[430px] object-cover"

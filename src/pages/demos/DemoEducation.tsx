@@ -1,5 +1,6 @@
 import { BookOpen, Calendar, Check, GraduationCap, Menu, Users, X } from 'lucide-react';
 import { useState } from 'react';
+import { DEMO_IMAGES } from '../../assets/demoImages';
 import { DemoShell } from '../../components/DemoShell';
 
 const COURSES = [
@@ -116,7 +117,7 @@ export default function DemoEducation() {
           <div className="lg:col-span-6">
             <div className="rounded-2xl overflow-hidden border border-zinc-200 shadow-md">
               <img
-                src="/src/assets/images/demo_education_horizon_1797511779146.jpg"
+                src={DEMO_IMAGES.education}
                 alt="Horizon Academy sunlit timber campus studio"
                 referrerPolicy="no-referrer"
                 className="w-full h-[250px] sm:h-[350px] md:h-[420px] object-cover"

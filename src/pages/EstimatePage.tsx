@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ESTIMATOR_CONFIG } from '../config/siteConfig';
+import { ESTIMATOR_CONFIG, SITE_CONFIG } from '../config/siteConfig';
 
 export default function EstimatePage() {
   const [step, setStep] = useState(1);
@@ -338,7 +338,31 @@ export default function EstimatePage() {
                         className="w-full rounded-lg border border-zinc-300 dark:border-[#252525] bg-[#FAFAFA] dark:bg-[#080808] px-4 py-3 text-sm"
                       />
                       {errorMsg && (
-                        <p className="text-xs text-red-500 font-medium">{errorMsg}</p>
+                        <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-500 space-y-2">
+                          <p className="font-medium">{errorMsg}</p>
+                          <div className="flex flex-wrap gap-2">
+                            <a
+                              href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
+                                `Hello TheWeb! Estimate request for ${business.label} (${website.label}, ${pages.label}): ₹${estimateRange.low.toLocaleString('en-IN')} – ₹${estimateRange.high.toLocaleString('en-IN')}.`,
+                              )}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center rounded-full border border-red-500/40 px-3 py-1 font-semibold hover:bg-red-500/10"
+                            >
+                              Send via WhatsApp ↗
+                            </a>
+                            <a
+                              href={`mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(
+                                `Website Estimate Request — ${name || business.label}`,
+                              )}&body=${encodeURIComponent(
+                                `Business: ${business.label}\nWebsite: ${website.label}\nPages: ${pages.label}\nComplexity: ${complexity.label}\nTimeline: ${timeline.label}\nIndicative Range: ₹${estimateRange.low.toLocaleString('en-IN')} – ₹${estimateRange.high.toLocaleString('en-IN')}\n\nNotes: ${notes}`,
+                              )}`}
+                              className="inline-flex items-center rounded-full border border-red-500/40 px-3 py-1 font-semibold hover:bg-red-500/10"
+                            >
+                              Send via Email ↗
+                            </a>
+                          </div>
+                        </div>
                       )}
                       <button
                         type="submit"

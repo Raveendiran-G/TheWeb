@@ -1,5 +1,6 @@
 import { ArrowRight, Building2, CheckCircle2, Globe2, Menu, ShieldCheck, Users, X } from 'lucide-react';
 import { useState } from 'react';
+import { DEMO_IMAGES } from '../../assets/demoImages';
 import { DemoShell } from '../../components/DemoShell';
 
 const CASE_STUDIES = [
@@ -121,7 +122,7 @@ export default function DemoCorporate() {
             <div className="lg:col-span-6">
               <div className="rounded-xl overflow-hidden border border-slate-200 shadow-lg">
                 <img
-                  src="/src/assets/images/demo_corporate_nexora_1797511776594.jpg"
+                  src={DEMO_IMAGES.corporate}
                   alt="Nexora Solutions corporate atrium"
                   referrerPolicy="no-referrer"
                   className="w-full h-[240px] sm:h-[340px] md:h-[400px] object-cover"

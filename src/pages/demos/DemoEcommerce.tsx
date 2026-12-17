@@ -1,5 +1,6 @@
 import { Heart, Minus, Plus, Search, ShoppingBag, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { DEMO_IMAGES } from '../../assets/demoImages';
 import { DemoShell } from '../../components/DemoShell';
 
 interface Product {
@@ -20,7 +21,7 @@ const PRODUCTS: Product[] = [
     price: 7800,
     colors: ['Warm Sand', 'Espresso'],
     description: 'Unstructured single-breasted tailored jacket woven from breathable Belgian flax.',
-    image: '/src/assets/images/demo_ecommerce_forma_1797511778028.jpg',
+    image: DEMO_IMAGES.ecommerce,
   },
   {
     id: 'p2',
@@ -29,7 +30,7 @@ const PRODUCTS: Product[] = [
     price: 9400,
     colors: ['Cognac', 'Obsidian'],
     description: 'Full-grain vegetable-tanned leather with reinforced gusset and interior zip pocket.',
-    image: '/src/assets/images/demo_ecommerce_forma_1797511778028.jpg',
+    image: DEMO_IMAGES.ecommerce,
   },
   {
     id: 'p3',
@@ -38,7 +39,7 @@ const PRODUCTS: Product[] = [
     price: 5200,
     colors: ['Warm Sand', 'Slate'],
     description: 'Relaxed drape linen-cotton trouser tailored for effortless warm-weather movement.',
-    image: '/src/assets/images/demo_ecommerce_forma_1797511778028.jpg',
+    image: DEMO_IMAGES.ecommerce,
   },
   {
     id: 'p4',
@@ -47,7 +48,7 @@ const PRODUCTS: Product[] = [
     price: 3600,
     colors: ['Natural Travertine'],
     description: 'Hand-honed natural stone catchall for desk objects, eyewear, and ceramics.',
-    image: '/src/assets/images/demo_ecommerce_forma_1797511778028.jpg',
+    image: DEMO_IMAGES.ecommerce,
   },
 ];
 
@@ -169,7 +170,7 @@ export default function DemoEcommerce() {
           <div className="lg:col-span-6">
             <div className="rounded-xl overflow-hidden border border-[#E5E0D8]">
               <img
-                src="/src/assets/images/demo_ecommerce_forma_1797511778028.jpg"
+                src={DEMO_IMAGES.ecommerce}
                 alt="Forma autumn tailoring and leather tote"
                 referrerPolicy="no-referrer"
                 className="w-full h-[280px] sm:h-[380px] md:h-[440px] object-cover"

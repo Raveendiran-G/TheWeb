@@ -1,5 +1,6 @@
 import { Calendar, CheckCircle2, Clock, HeartPulse, Menu, Phone, Stethoscope, X } from 'lucide-react';
 import { useState } from 'react';
+import { DEMO_IMAGES } from '../../assets/demoImages';
 import { DemoShell } from '../../components/DemoShell';
 
 const DEPARTMENTS = ['All', 'General Medicine', 'Cardiology', 'Pediatrics', 'Dermatology'] as const;
@@ -125,7 +126,7 @@ export default function DemoHealthcare() {
           <div className="lg:col-span-6">
             <div className="rounded-2xl overflow-hidden border border-teal-100 shadow-lg">
               <img
-                src="/src/assets/images/demo_healthcare_carewell_1797511779094.jpg"
+                src={DEMO_IMAGES.healthcare}
                 alt="Carewell clinic reception lounge"
                 referrerPolicy="no-referrer"
                 className="w-full h-[250px] sm:h-[350px] md:h-[420px] object-cover"

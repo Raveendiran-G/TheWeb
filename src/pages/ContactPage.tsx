@@ -433,8 +433,30 @@ export default function ContactPage() {
                 )}
 
                 {errorMsg && (
-                  <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-500">
-                    {errorMsg}
+                  <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-500 space-y-2.5">
+                    <p>{errorMsg}</p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <a
+                        href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
+                          `Hello TheWeb! Name: ${fullName} | Category: ${businessCategory} | Budget: ${budgetRange} | Details: ${description}`,
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center rounded-full border border-red-500/40 px-3 py-1 font-semibold hover:bg-red-500/10"
+                      >
+                        Send via WhatsApp ↗
+                      </a>
+                      <a
+                        href={`mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(
+                          `Project Enquiry — ${businessName || fullName}`,
+                        )}&body=${encodeURIComponent(
+                          `Name: ${fullName}\nPhone: ${phone}\nCategory: ${businessCategory}\nServices: ${selectedServices.join(', ')}\nBudget: ${budgetRange}\nTimeline: ${timeline}\n\n${description}`,
+                        )}`}
+                        className="inline-flex items-center rounded-full border border-red-500/40 px-3 py-1 font-semibold hover:bg-red-500/10"
+                      >
+                        Open Email Draft ↗
+                      </a>
+                    </div>
                   </div>
                 )}
 
