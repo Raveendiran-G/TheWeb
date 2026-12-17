@@ -1,11 +1,31 @@
-<div align="center">
+# TheWeb — Digital Design & Development Agency
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Tagline:** Extraordinary Websites. Accessible Prices.
 
-  <h1>Built with AI Studio</h2>
+## Local Development
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+The server runs on port `3000` (`http://localhost:3000`) via `server.ts`, serving the React + Vite frontend and `/api/enquiries` + `/api/estimates` endpoints.
 
-</div>
+## Production Build
+
+```bash
+npm run build
+npm run start
+```
+
+## Environment Variables
+
+See `.env.example`:
+- `ENQUIRY_WEBHOOK_URL` (optional): Forward validated contact and cost estimator submissions to an external webhook URL in addition to local server recording (`data/submissions.json`).
+
+## Vercel Deployment
+
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the project in Vercel (`Framework Preset: Vite`, `Build Command: npm run build`, `Output Directory: dist`).
+3. `vercel.json` automatically configures SPA fallback rewrites for all client routes (`/services/*`, `/demos/*`, `/estimate`, `/contact`, etc.).
+4. If deploying the Express `/api/*` endpoints as serverless functions on Vercel, place handlers in `/api/` or deploy via Node/Cloud Run (`npm run start`).
