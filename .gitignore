@@ -1,9 +1,9 @@
-node_modules/
-build/
-dist/
-.next/
-.vercel/
-coverage/
+/node_modules/
+/build/
+/dist/
+/.next/
+/.vercel/
+/coverage/
 .DS_Store
 *.log
 .env
@@ -11,4 +11,6 @@ coverage/
 .env.*.local
 .env*
 !.env.example
-data/
+/data/
+/theweb-deployable-project.zip
+
